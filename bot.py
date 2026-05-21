@@ -1,40 +1,5 @@
-import logging
-import asyncio
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.ext import (
-    Application, CommandHandler, MessageHandler,
-    CallbackQueryHandler, ContextTypes, filters, ConversationHandler
-)
-from apscheduler.schedulers.asyncio import AsyncIOScheduler
-from database import Database
-from vinted_scraper import VintedScraper
-from config import BOT_TOKEN, CHECK_INTERVAL_MINUTES
-
-logging.basicConfig(
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    level=logging.INFO
-)
-logger = logging.getLogger(__name__)
-
-db = Database()
-scraper = VintedScraper()
-
-# Stati conversazione
-WAITING_KEYWORD, WAITING_SIZE, WAITING_PRICE, WAITING_BRAND = range(4)
-
-# ─── Comandi ────────────────────────────────────────────────────────────────
-
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    nome = update.effective_user.first_name
-    testo = (
-        f"👗 Ciao {nome}! Sono il tuo assistente Vinted.\n\n"
-        "Ti avviserò in tempo reale quando escono nuovi vestiti "
-        "che corrispondono ai tuoi criteri di ricerca!\n\n"
-        "📋 *Comandi disponibili:*\n"
-        "/cerca — Aggiungi una nuova ricerca\n"
-        "/lista — Vedi le tue ricerche attive\n"
-        "/stop — Rimuovi una ricerca\n"
-        "/aiuto — Mostra questo messaggio"
+from telegram.ext import Updater, CommandHandler, MessageHandler, CallbackQueryHandler, Filters, ConversationHandler
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup        "/aiuto — Mostra questo messaggio"
     )
     await update.message.reply_text(testo, parse_mode='Markdown')
 
